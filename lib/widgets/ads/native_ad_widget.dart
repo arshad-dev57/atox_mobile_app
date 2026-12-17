@@ -28,6 +28,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
   static const Color _kMuted = Color(0xFF9A9AA5);
 
   bool get _supported {
+    if (!AdIds.adsEnabled) return false;
     if (kIsWeb) return false;
     try {
       return Platform.isAndroid || Platform.isIOS;

@@ -5,7 +5,7 @@ workflows:
       flutter: stable
       xcode: latest
       vars:
-        PACKAGE_NAME: com.example.atox_mobile_app
+        PACKAGE_NAME: com.atox.app
     triggering:
       events:
         - push

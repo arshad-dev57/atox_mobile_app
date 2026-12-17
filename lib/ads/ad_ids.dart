@@ -3,6 +3,10 @@
 class AdIds {
   AdIds._();
 
+  /// Master kill switch — when false, no AdMob ads load or show
+  /// (banner, interstitial, rewarded, app open, native).
+  static const bool adsEnabled = false;
+
   // IMPORTANT: set to false before publishing to Play Store
   static const bool useTestIds = true; // set to false before Play Store release
 

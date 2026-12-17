@@ -34,6 +34,7 @@ class AdService extends GetxService with WidgetsBindingObserver {
   DateTime? _lastInterstitialShownAt;
 
   bool get isSupported {
+    if (!AdIds.adsEnabled) return false;
     if (kIsWeb) return false;
     try {
       return Platform.isAndroid || Platform.isIOS;
@@ -43,6 +44,10 @@ class AdService extends GetxService with WidgetsBindingObserver {
   }
 
   Future<AdService> init() async {
+    if (!AdIds.adsEnabled) {
+      debugPrint('[AdService] Ads disabled (AdIds.adsEnabled = false).');
+      return this;
+    }
     if (!isSupported) {
       debugPrint('[AdService] Ads not supported on this platform.');
       return this;

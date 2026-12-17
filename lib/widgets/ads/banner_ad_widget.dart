@@ -20,6 +20,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   bool _isLoaded = false;
 
   bool get _supported {
+    if (!AdIds.adsEnabled) return false;
     if (kIsWeb) return false;
     try {
       return Platform.isAndroid || Platform.isIOS;
