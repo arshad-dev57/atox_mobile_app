@@ -1,4 +1,4 @@
-package com.example.atox_mobile_app
+package com.atox.app
 
 import io.flutter.embedding.android.FlutterActivity
 

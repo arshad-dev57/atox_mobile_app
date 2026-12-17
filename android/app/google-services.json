@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:624387096665:android:51439db9522e1e68de7148",
+        "android_client_info": {
+          "package_name": "com.atox.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeE2_lf-c6q5gP5EI5hdDbkDTwPfXDXZ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:624387096665:android:1e9a8ff2ad70edf5de7148",
         "android_client_info": {
           "package_name": "com.example.atox_mobile_app"
