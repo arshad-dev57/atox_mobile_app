@@ -75,11 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     _buildRegisterLink(),
                     const SizedBox(height: 18),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: _buildFeatureRow(),
-                    ),
-                    const SizedBox(height: 24),
+                 
                   ],
                 ),
               ),

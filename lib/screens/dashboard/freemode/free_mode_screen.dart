@@ -167,7 +167,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('You earned ${CurrencyFormatter.format(earning)}!'),
+        content: Text('You earned ${CurrencyFormatter.formatNumber(earning)}!'),
         backgroundColor: _kOrange,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -219,7 +219,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
                       _stepRow(
                         Icons.emoji_events_rounded,
                         'Earn automatically',
-                        'Get ${CurrencyFormatter.format(perAd)} added to your balance',
+                        'Get ${CurrencyFormatter.formatNumber(perAd)} added to your balance',
                         '3',
                       ),
                       const SizedBox(height: 8),
@@ -322,7 +322,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        CurrencyFormatter.format(_todayEarned),
+                        CurrencyFormatter.formatNumber(_todayEarned),
                         style: const TextStyle(
                           fontSize: 34,
                           fontWeight: FontWeight.w800,
@@ -350,7 +350,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      CurrencyFormatter.format(perAd),
+                      CurrencyFormatter.formatNumber(perAd),
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
@@ -367,7 +367,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
           const SizedBox(height: 12),
           Center(
             child: Text(
-              'Example: 1,000 ads ≈ ${CurrencyFormatter.format(1000 * perAd)}',
+              'Example: 1,000 ads ≈ ${CurrencyFormatter.formatNumber(1000 * perAd)}',
               style: const TextStyle(fontSize: 12, color: _kMuted),
             ),
           ),
@@ -389,7 +389,7 @@ class _FreeModeScreenState extends State<FreeModeScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Watch Ad & Earn ${CurrencyFormatter.format(perAd)}',
+                  'Watch Ad & Earn ${CurrencyFormatter.formatNumber(perAd)}',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,

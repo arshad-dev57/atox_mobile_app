@@ -20,19 +20,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _slides = <_Slide>[
     _Slide(
-      title: 'Watch ads,\nearn real money',
+      title: 'Complete tasks,\ncollect points',
       body:
-          'Watch short video ads and get paid for every one you finish. No limits, no experience needed.',
+          'Explore available tasks and collect virtual points as you complete activities.',
     ),
     _Slide(
-      title: 'Invite friends,\ngrow your income',
+      title: 'Keep track of\nyour progress',
       body:
-          'Share your referral code and earn commission when your friends join and buy a plan.',
+          'View your completed tasks and points, and track your activity over time.',
     ),
     _Slide(
-      title: 'Withdraw your\nearnings daily',
+      title: 'Build your\npoints collection',
       body:
-          'Cash out to your bank account every day. Fast, simple and secure payments.',
+          'Collect points as you complete tasks. Virtual points are for in-app progress only and have no monetary value.',
     ),
   ];
 
@@ -43,9 +43,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _goToLogin() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
   }
 
   void _next() {
@@ -150,10 +150,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   controller: _controller,
                   itemCount: _slides.length,
                   onPageChanged: (i) => setState(() => _page = i),
-                  itemBuilder: (context, i) => _SlideView(
-                    index: i,
-                    slide: _slides[i],
-                  ),
+                  itemBuilder: (context, i) =>
+                      _SlideView(index: i, slide: _slides[i]),
                 ),
               ),
               // Dots
@@ -346,24 +344,24 @@ class _Illustration extends StatelessWidget {
 
   List<Widget> _tilesFor(int i) {
     switch (i) {
-      case 0: // Watch & Earn
+      case 0: // Complete tasks
         return [
-          _iconBadge(Icons.play_arrow_rounded),
-          _textBadge('+₦10'),
+          _iconBadge(Icons.task_alt_rounded),
+          _iconBadge(Icons.stars_rounded),
           _ringBadge(),
-          _iconBadge(Icons.ondemand_video_rounded, solid: false),
+          _iconBadge(Icons.checklist_rounded, solid: false),
         ];
-      case 1: // Invite
+      case 1: // Track progress
         return [
-          _iconBadge(Icons.people_alt_rounded),
+          _iconBadge(Icons.timeline_rounded),
           _ringBadge(),
-          _textBadge('10%'),
-          _iconBadge(Icons.card_giftcard_rounded, solid: false),
+          _iconBadge(Icons.bar_chart_rounded),
+          _iconBadge(Icons.history_rounded, solid: false),
         ];
-      default: // Withdraw
+      default: // Virtual points
         return [
-          _textBadge('₦'),
-          _iconBadge(Icons.account_balance_wallet_rounded, solid: false),
+          _iconBadge(Icons.star_rounded),
+          _iconBadge(Icons.emoji_events_rounded, solid: false),
           _iconBadge(Icons.bolt_rounded),
           _ringBadge(),
         ];
@@ -379,30 +377,7 @@ class _Illustration extends StatelessWidget {
         shape: BoxShape.circle,
         color: solid ? Colors.white : Colors.white.withOpacity(0.25),
       ),
-      child: Icon(
-        icon,
-        size: 38,
-        color: solid ? _kOrange : Colors.white,
-      ),
-    );
-  }
-
-  // White rounded chip with orange text
-  Widget _textBadge(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 26,
-          fontWeight: FontWeight.w800,
-          color: _kOrange,
-        ),
-      ),
+      child: Icon(icon, size: 38, color: solid ? _kOrange : Colors.white),
     );
   }
 

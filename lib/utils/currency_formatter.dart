@@ -13,6 +13,11 @@ class CurrencyFormatter {
     return formatter.format(amount);
   }
 
+  /// Formats [amount] with grouping separators and no currency symbol.
+  static String formatNumber(double amount) {
+    return format(amount).replaceAll('₦', '').trim();
+  }
+
   static String formatWithDecimals(double amount) {
     final formatter = NumberFormat.currency(
       locale: locale,

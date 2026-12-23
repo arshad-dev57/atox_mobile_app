@@ -162,10 +162,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       // Banner sits above the pill nav with clear spacing (policy-safe).
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          const BannerAdWidget(),
-          _buildFloatingNav(),
-        ],
+        children: [const BannerAdWidget(), _buildFloatingNav()],
       ),
     );
   }
@@ -247,7 +244,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         final user = userProvider.userData;
 
         if (userProvider.isLoading && user == null) {
-          return const Center(child: CircularProgressIndicator(color: _kOrange));
+          return const Center(
+            child: CircularProgressIndicator(color: _kOrange),
+          );
         }
 
         return SafeArea(
@@ -372,6 +371,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   // ───────────────────────── STAT GRID ─────────────────────────
 
+  String _formatAmount(double amount) =>
+      CurrencyFormatter.format(amount).replaceAll('₦', '').trim();
+
   Widget _buildStatGrid(dynamic user) {
     return GridView.count(
       crossAxisCount: 2,
@@ -383,8 +385,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       children: [
         _statCard(
           'Referral',
-          CurrencyFormatter.format(user?.referralBalance ?? 0),
-          Icons.north_east_rounded,
+          _formatAmount(user?.referralBalance ?? 0),
+          Icons.stars_rounded,
           const Color(0xFF2BB673),
         ),
         _statCard(
@@ -395,13 +397,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         _statCard(
           "Today's earnings",
-          CurrencyFormatter.format(_todayEarnings),
+          _formatAmount(_todayEarnings),
           Icons.north_east_rounded,
           const Color(0xFF2BB673),
         ),
         _statCard(
           'Min. withdraw',
-          '₦2,000',
+          '2,000',
           Icons.south_east_rounded,
           const Color(0xFFE5484D),
         ),
@@ -409,7 +411,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _statCard(String label, String value, IconData arrow, Color arrowColor) {
+  Widget _statCard(
+    String label,
+    String value,
+    IconData arrow,
+    Color arrowColor,
+  ) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       decoration: BoxDecoration(
@@ -430,10 +437,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                label,
-                style: const TextStyle(fontSize: 12, color: _kMuted),
-              ),
+              Text(label, style: const TextStyle(fontSize: 12, color: _kMuted)),
               Icon(arrow, size: 16, color: arrowColor),
             ],
           ),
@@ -494,7 +498,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        CurrencyFormatter.format(user?.balance ?? 0),
+                        _formatAmount(user?.balance ?? 0),
                         style: const TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w800,
@@ -524,7 +528,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      CurrencyFormatter.format(_todayEarnings),
+                      _formatAmount(_todayEarnings),
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -746,7 +750,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Withdrawals: Daily • Minimum ₦2,000 • 1 per day',
+              'Withdrawals: Daily • Minimum 2,000 • 1 per day',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -768,8 +772,7 @@ class _WavePainter extends CustomPainter {
     const pts = [0.55, 0.62, 0.5, 0.38, 0.52, 0.66, 0.5, 0.42, 0.34, 0.4];
     final dx = size.width / (pts.length - 1);
     final points = [
-      for (int i = 0; i < pts.length; i++)
-        Offset(i * dx, size.height * pts[i]),
+      for (int i = 0; i < pts.length; i++) Offset(i * dx, size.height * pts[i]),
     ];
 
     final line = Path()..moveTo(points.first.dx, points.first.dy);
